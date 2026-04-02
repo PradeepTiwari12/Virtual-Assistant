@@ -6,7 +6,7 @@ const isAuth=async(req,res,next)=>{
     if(!token){
       return res.status(400).json({message:"Token not found"})
     }
-    const verifyToken=await jwt.verify(token,process.env.JWT_SECRET_KEY)
+    const verifyToken=await jwt.verify(token,process.env.JWT_SECRET)
     if(!verifyToken){
       return res.status(400).json({message:"Invalid token"})
     }
